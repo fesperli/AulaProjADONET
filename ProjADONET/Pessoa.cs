@@ -15,6 +15,7 @@ namespace ProjADONET
         public DateOnly DataNascimento { get; set; }
 
         public List<Telefone> Telefones { get; private set; } = new List<Telefone>();
+        public List<Endereco> Enderecos { get; private set; } = new List<Endereco>();
 
         public Pessoa(string nome, string cpf, DateOnly dataNascimento)
         {
@@ -30,7 +31,23 @@ namespace ProjADONET
 
         public override string? ToString()
         {
-            return $"ID: {Id}\n Nome: {Nome}\nCpf: {Cpf}\nData Nascimento: {DataNascimento}";
+        string message = $"\nID: {Id}\nNome: {Nome}\nCpf: {Cpf}\nData Nascimento: {DataNascimento}\n";
+            if (Telefones.Any())
+            {
+
+            foreach(var telefone in Telefones)
+            {
+                message += telefone.ToString();
+            }
+            }
+            if (Enderecos.Any())
+            {
+                foreach (var endereco in Enderecos)
+                {
+                    message += endereco.ToString();
+                }
+            }
+            return message + "\n";
         }
     }
 }

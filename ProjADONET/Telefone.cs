@@ -23,9 +23,14 @@ namespace ProjADONET
             PessoaId = pessoaId;
         }
 
+        public void setIdTel(int id)
+        {
+            Id = id;
+        }
+
         public override string ToString()
         {
-            return $"Ddd: {Ddd}\nNumero: {Numero}\nTipo: {Tipo}\n";
+            return $"\nTelefone: \n\n({Ddd}) {Numero}\nTipo: {Tipo}\n------------------";
         }
 
         
